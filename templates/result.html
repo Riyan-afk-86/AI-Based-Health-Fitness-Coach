@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Personalized Health Plan</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #000000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .plan-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #000000;
+            margin-bottom: 2rem;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .day-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .meal-section {
+            margin-bottom: 1rem;
+        }
+
+        .meal-type {
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 0.5rem;
+        }
+
+        .meal-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .meal-name {
+            font-weight: 500;
+            color: #000000;
+            margin-bottom: 0.3rem;
+        }
+
+        .meal-nutrition {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #333333;
+        }
+
+        .exercise-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .exercise-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .exercise-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+
+        .exercise-details {
+            color: #333;
+        }
+
+        .exercise-details p {
+            margin: 0.5rem 0;
+        }
+
+        .exercise-desc {
+            font-style: italic;
+            margin-top: 1rem;
+            color: #555;
+            border-top: 1px solid #eee;
+            padding-top: 0.5rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(145deg, rgba(41, 128, 185, 0.9), rgba(44, 62, 80, 0.9));
+            color: #E8F3FF;
+            text-decoration: none;
+            border-radius: 10px;
+            margin: 1rem 0 2rem 0;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(145deg, rgba(52, 152, 219, 0.9), rgba(44, 62, 80, 0.9));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            .plan-section {
+                padding: 1rem;
+            }
+        }
+
+        .exercise-summary {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        
+        .exercise-instructions {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .exercise-video, .meal-video {
+            margin: 1rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+        }
+        
+        .exercise-video iframe, .meal-video iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+        }
+        
+        .exercise-card, .meal-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .exercise-name, .meal-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+
+        .section-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem auto;
+            max-width: 900px;
+            padding: 1rem;
+        }
+
+        .section-btn {
+            padding: 2.5rem 4rem;
+            font-size: 2em;
+            background: linear-gradient(145deg, rgba(41, 128, 185, 0.9), rgba(44, 62, 80, 0.9));
+            color: #E8F3FF;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-btn:hover {
+            background: linear-gradient(145deg, rgba(52, 152, 219, 0.9), rgba(44, 62, 80, 0.9));
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .section-btn.active {
+            background: linear-gradient(145deg, rgba(52, 152, 219, 1), rgba(44, 62, 80, 1));
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .welcome-message {
+            text-align: center;
+            margin: 2rem 0 4rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-message h1 {
+            color: #E8F3FF;
+            font-size: 3.5em;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .welcome-message p {
+            color: #9FE7F5;
+            font-size: 1.8em;
+            margin: 0;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            font-weight: 400;
+        }
+
+        .exercise-tracker {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .tracker-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .video-container {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .webcam-container {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .accuracy-meter {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            color: #E8F3FF;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .start-tracking {
+            background: linear-gradient(145deg, #3498db, #2980b9);
+            color: #E8F3FF;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 1rem 0;
+        }
+
+        .start-tracking:hover {
+            background: linear-gradient(145deg, #2980b9, #2c3e50);
+            transform: translateY(-2px);
+        }
+
+        .tracking-status {
+            color: #9FE7F5;
+            margin: 1rem 0;
+            font-size: 1.2em;
+        }
+
+        #webcam, #video-playback {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .pose-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .exercise-section {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: #E8F3FF;
+        }
+
+        .video-container {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .webcam-feed {
+            flex: 1;
+        }
+
+        .webcam-feed img {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .exercise-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .guidelines-container,
+        .feedback-container,
+        .accuracy-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .guidelines-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .guidelines-list li {
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+        }
+
+        .feedback-messages {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .feedback-message {
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            border-radius: 5px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-message.good { background: rgba(76, 175, 80, 0.3); }
+        .feedback-message.warning { background: rgba(255, 152, 0, 0.3); }
+        .feedback-message.error { background: rgba(244, 67, 54, 0.3); }
+
+        .accuracy-meter {
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .tracking-button {
+            background: linear-gradient(135deg, #4CAF50, #2196F3);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .tracking-button:hover {
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/form" class="back-btn">Back to Form</a>
+
+        <div class="welcome-message">
+            <h1>Your Personalized Health Plan</h1>
+            <p>Choose what you'd like to view:</p>
+        </div>
+
+        <div class="section-buttons">
+            <button class="section-btn" onclick="showSection('diet')">Diet Plan</button>
+            <button class="section-btn" onclick="showSection('exercise')">Exercise Plan</button>
+        </div>
+        
+        <!-- Diet Plan Section -->
+        <div id="diet-section" class="plan-section hidden">
+            <h1>Your Personalized Diet Plan</h1>
+            <div class="days-grid">
+                {% for day, meals in weekly_plan.items() %}
+                <div class="day-card">
+                    <h2>{{ day }}</h2>
+                    {% for meal_type, meal_list in meals.items() %}
+                    <div class="meal-section">
+                        <div class="meal-type">{{ meal_type }}</div>
+                        {% for meal in meal_list %}
+                        <div class="meal-card">
+                            <div class="meal-name">{{ meal['Meal Name'] }}</div>
+                            <div class="meal-nutrition">
+                                <span>Calories: {{ meal['Calories'] }}</span>
+                                <span>Protein: {{ meal['Protein'] }}g</span>
+                                <span>Carbs: {{ meal['Carbs'] }}g</span>
+                                <span>Fats: {{ meal['Fats'] }}g</span>
+                            </div>
+                            <div class="meal-recipe">
+                                <h4>Recipe Instructions:</h4>
+                                <p>{{ meal['Recipe'] }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Exercise Plan Section -->
+        <div id="exercise-section" class="plan-section hidden">
+            <h1>Your Exercise Plan</h1>
+            <div class="exercise-summary">
+                <p><strong>Total Duration:</strong> {{ exercise_plan.total_duration }} minutes</p>
+                <p><strong>Estimated Calories Burned:</strong> {{ exercise_plan.total_calories }} calories</p>
+            </div>
+            
+            <div class="exercise-instructions">
+                <h3>Warm-up (5-10 minutes)</h3>
+                <p>{{ exercise_plan.warmup }}</p>
+            </div>
+
+            <div class="exercise-list">
+                {% for exercise in exercise_plan.exercises %}
+                <div class="exercise-card">
+                    <div class="exercise-name">{{ exercise.Title }}</div>
+                    <div class="exercise-video">
+                        <iframe 
+                            width="100%" 
+                            height="200" 
+                            src="https://www.youtube.com/embed/{{ exercise.VideoId }}" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="exercise-details">
+                        <p><strong>Type:</strong> {{ exercise.Type }}</p>
+                        <p><strong>Body Part:</strong> {{ exercise.BodyPart }}</p>
+                        <p><strong>Equipment:</strong> {{ exercise.Equipment }}</p>
+                        <p><strong>Level:</strong> {{ exercise.Level }}</p>
+                        <p><strong>Intensity:</strong> {{ exercise.Intensity }}</p>
+                        <p><strong>Sets:</strong> {{ exercise.Sets }}</p>
+                        <p><strong>Reps:</strong> {{ exercise.Reps }}</p>
+                        <p><strong>Rest:</strong> {{ exercise.Rest }} seconds</p>
+                        <p><strong>Calories per set:</strong> {{ exercise.CaloriesBurned }}</p>
+                        <p class="exercise-desc">{{ exercise.Desc }}</p>
+                    </div>
+                    
+                    <!-- AI Exercise Tracking Section -->
+                    <div class="exercise-section">
+                        <h3>Real-time Exercise Form Tracking</h3>
+                        <div class="tracker-container">
+                            <div class="video-container">
+                                <div class="webcam-feed">
+                                    <h4>Your Form</h4>
+                                    <img src="{{ url_for('video_feed') }}" alt="Exercise Tracking Feed">
+                                </div>
+                                <div class="exercise-info">
+                                    <div class="guidelines-container">
+                                        <h4>Exercise Guidelines</h4>
+                                        <ul class="guidelines-list"></ul>
+                                    </div>
+                                    <div class="feedback-container">
+                                        <h4>Real-time Feedback</h4>
+                                        <div class="feedback-messages"></div>
+                                    </div>
+                                    <div class="accuracy-container">
+                                        <h4>Form Accuracy</h4>
+                                        <div class="accuracy-meter">
+                                            <span class="accuracy-value">0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="startTracking" class="tracking-button">Start Form Tracking</button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="exercise-instructions">
+                <h3>Cool-down (5-10 minutes)</h3>
+                <p>{{ exercise_plan.cooldown }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add TensorFlow.js and PoseNet -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/posenet"></script>
+    <script src="{{ url_for('static', filename='js/exercise-tracker.js') }}"></script>
+
+    <script>
+    function showSection(sectionName) {
+        // Hide all sections
+        document.getElementById('diet-section').classList.add('hidden');
+        document.getElementById('exercise-section').classList.add('hidden');
+        
+        // Remove active class from all buttons
+        document.querySelectorAll('.section-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        // Show selected section and activate button
+        document.getElementById(sectionName + '-section').classList.remove('hidden');
+        event.target.classList.add('active');
+    }
+
+    let isTracking = false;
+    const startButton = document.getElementById('startTracking');
+    const feedbackContainer = document.querySelector('.feedback-messages');
+    const accuracyValue = document.querySelector('.accuracy-value');
+    const accuracyMeter = document.querySelector('.accuracy-meter');
+    const guidelinesList = document.querySelector('.guidelines-list');
+
+    startButton.addEventListener('click', async () => {
+        if (!isTracking) {
+            try {
+                const response = await fetch('/start_tracking', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        exercise_type: 'default'  // You can change this based on the current exercise
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    isTracking = true;
+                    startButton.textContent = 'Stop Tracking';
+                    startButton.style.background = 'linear-gradient(135deg, #f44336, #ff9800)';
+                    
+                    // Display guidelines
+                    guidelinesList.innerHTML = data.guidelines
+                        .map(guideline => `<li>${guideline}</li>`)
+                        .join('');
+                    
+                    // Start feedback polling
+                    startFeedbackPolling();
+                } else {
+                    alert('Failed to start tracking: ' + (data.error || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to start tracking. Please check your camera permissions.');
+            }
+        } else {
+            try {
+                await fetch('/stop_tracking', { method: 'POST' });
+                isTracking = false;
+                startButton.textContent = 'Start Form Tracking';
+                startButton.style.background = 'linear-gradient(135deg, #4CAF50, #2196F3)';
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+    });
+
+    function startFeedbackPolling() {
+        const pollInterval = setInterval(async () => {
+            if (!isTracking) {
+                clearInterval(pollInterval);
+                return;
+            }
+
+            try {
+                const response = await fetch('/get_feedback');
+                const data = await response.json();
+                
+                // Update accuracy
+                accuracyValue.textContent = `${Math.round(data.accuracy)}%`;
+                if (data.accuracy >= 80) {
+                    accuracyMeter.style.backgroundColor = 'rgba(76, 175, 80, 0.9)';
+                } else if (data.accuracy >= 50) {
+                    accuracyMeter.style.backgroundColor = 'rgba(255, 152, 0, 0.9)';
+                } else {
+                    accuracyMeter.style.backgroundColor = 'rgba(244, 67, 54, 0.9)';
+                }
+                
+                // Add new feedback messages
+                data.feedback.forEach(fb => {
+                    const messageElement = document.createElement('div');
+                    messageElement.className = `feedback-message ${fb.severity}`;
+                    messageElement.textContent = fb.message;
+                    feedbackContainer.appendChild(messageElement);
+                    
+                    // Remove old messages if there are too many
+                    if (feedbackContainer.children.length > 5) {
+                        feedbackContainer.removeChild(feedbackContainer.firstChild);
+                    }
+                });
+            } catch (error) {
+                console.error('Error polling feedback:', error);
+            }
+        }, 1000);
+    }
+
+    // Don't show any section by default
+    window.onload = function() {
+        document.getElementById('diet-section').classList.add('hidden');
+        document.getElementById('exercise-section').classList.add('hidden');
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+Title,Type,BodyPart,Equipment,Level,Rating,Desc,Intensity,Duration,Reps,Sets,Rest,MuscleGroup,CaloriesBurned
+Push-ups,Strength,Chest,Body Weight,beginner,4.5,"A classic bodyweight exercise that targets the chest, shoulders, and triceps. Start in a plank position, lower your body until your chest nearly touches the floor, then push back up.",moderate,3,12,3,60,Chest,100
+Squats,Strength,Legs,Body Weight,beginner,4.8,"A fundamental lower body exercise. Stand with feet shoulder-width apart, lower your body by bending your knees and hips, then return to standing position.",moderate,4,15,3,60,Legs,150
+Plank,Core,Abdominals,Body Weight,beginner,4.7,"A core strengthening exercise. Hold a push-up position with your forearms on the ground, keeping your body straight from head to heels.",low,1,30,3,30,Core,50
+Lunges,Strength,Legs,Body Weight,intermediate,4.6,"Step forward with one leg, lowering your hips until both knees are bent at 90 degrees. Keep your front knee above your ankle.",moderate,4,12,3,45,Legs,120
+Pull-ups,Strength,Back,Bar,intermediate,4.9,"Hang from a bar with palms facing away, pull your body up until your chin clears the bar, then lower back down.",high,3,8,3,90,Back,150
+Deadlifts,Strength,Full Body,Barbell,advanced,4.8,"Stand with feet hip-width apart, bend to grip the barbell, lift by extending your hips and knees, then lower back down.",high,4,6,4,120,Full Body,200
+Burpees,Cardio,Full Body,Body Weight,intermediate,4.7,"Start standing, drop into a squat, kick back into a plank, do a push-up, return to squat, and jump up.",high,5,10,3,60,Full Body,180
+Mountain Climbers,Cardio,Full Body,Body Weight,intermediate,4.6,"Start in a plank position, bring one knee toward your chest, then quickly switch legs in a running motion.",moderate,3,20,3,45,Core,120
+Jump Rope,Cardio,Full Body,Rope,beginner,4.8,"Jump over a rope as it passes under your feet, maintaining a steady rhythm and proper form.",high,5,100,3,60,Full Body,200
+Russian Twists,Core,Abdominals,Medicine Ball,intermediate,4.5,"Sit on the floor with knees bent, lean back slightly, and twist your torso from side to side while holding a medicine ball.",moderate,3,15,3,45,Core,80
+Bench Press,Strength,Chest,Barbell,intermediate,4.9,"Lie on a bench, lower the barbell to your chest, then press it back up to the starting position.",high,4,8,4,90,Chest,180
+Shoulder Press,Strength,Shoulders,Dumbbells,intermediate,4.7,"Stand or sit with dumbbells at shoulder height, press them overhead until arms are straight, then lower back down.",moderate,3,10,3,60,Shoulders,120
+Bicep Curls,Strength,Arms,Dumbbells,beginner,4.6,"Hold dumbbells at your sides, curl them up toward your shoulders, then lower back down with control.",moderate,3,12,3,45,Arms,80
+Tricep Dips,Strength,Arms,Bench,intermediate,4.7,"Sit on the edge of a bench, place hands beside hips, slide off and lower your body by bending your elbows, then push back up.",moderate,3,10,3,45,Arms,90
+Crunches,Core,Abdominals,Body Weight,beginner,4.5,"Lie on your back with knees bent, lift your shoulders off the ground by contracting your abs, then lower back down.",low,3,15,3,30,Core,60
+Leg Press,Strength,Legs,Machine,intermediate,4.8,"Sit in the leg press machine, place feet on the platform, push the platform away by extending your legs, then return to starting position.",high,4,10,4,90,Legs,180
+Lat Pulldown,Strength,Back,Machine,intermediate,4.7,"Sit at the lat pulldown machine, grip the bar wider than shoulder-width, pull it down to your chest, then return to starting position.",moderate,3,12,3,60,Back,120
+Calf Raises,Strength,Legs,Body Weight,beginner,4.5,"Stand on the edge of a step, raise your heels as high as possible, then lower them below the step level.",low,3,15,3,30,Legs,60
+Box Jumps,Cardio,Legs,Box,intermediate,4.6,"Stand in front of a box, jump onto it landing softly, step back down, and repeat.",high,4,10,3,60,Legs,150
+Battle Ropes,Cardio,Full Body,Rope,intermediate,4.7,"Hold the ends of battle ropes, create waves by moving your arms up and down in alternating or simultaneous motions.",high,5,30,3,60,Full Body,200 
